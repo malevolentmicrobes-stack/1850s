@@ -129,4 +129,5 @@ function ui(){const host=document.getElementById('bounce');if(!host)return;const
   $('#bb-retry').onclick=()=>{start(false);run();};$('#bb-new').onclick=()=>{start(true);run();};if(RM)$('#bb-step').onclick=()=>stepN(15);
   start(false);run();}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ui):ui();
+try{if(new URLSearchParams(location.search).get('game')==='bounce')setTimeout(()=>{const t=document.getElementById('t-bounce');t&&t.click();},0);}catch(e){}
 })(typeof window!=='undefined'?window:globalThis);

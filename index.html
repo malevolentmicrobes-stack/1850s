@@ -1160,6 +1160,7 @@ return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Nar
 .mr-teaser .mr-db .mr-k{color:#6b655b}.mr-teaser .mr-db h3 span{color:#2368b8}
 .mr-teaser .mr-db li b{color:#c0392b}.mr-teaser .mr-db li span{color:#555048}
 .mr-teaser .mr-db .mr-go{align-self:flex-start;background:#111;color:#fff;border-radius:999px;padding:10px 18px;margin-top:12px}
+.mr-teaser .mr-play{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.mr-teaser .mr-play a{font:700 14px "DM Sans",sans-serif;padding:12px 18px;min-height:44px;box-sizing:border-box;border-radius:999px;text-decoration:none;background:#0a0809;color:#e8c49c;border:1px solid #4a3a3a}.mr-teaser .mr-play a+a{background:linear-gradient(180deg,#5fe0f7,#1ab3dd);color:#06233a;border:0}
 @media(prefers-reduced-motion:reduce){.mr-teaser .mr-pane{transition:none}}
 </style>
 <section class="mr-teaser" aria-labelledby="mr-h">
@@ -1186,6 +1187,7 @@ return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Nar
         <span class="mr-go">Open fact base</span></div>
     </a>
   </div>
+  <div class="mr-play"><a href="measles/index.html?game=bounce#pathogen">▶ Play Bounce Back</a><a href="measles/index.html?game=trace#protect">▶ Play Trace</a></div>
 </section>`})()}
 ${QUANTUM()}
 ${[['final','Final models','final','Final'],['inter','Interactive','inter','Interactive'],['old','Explored along the way','old','Explored']].map(([k,h,c,lab])=>`<div class="group"><h2>${h}</h2><div class="grid">${CARDS[k].map(([id,t,d])=>`<a class="card" href="#${id}"><div class="row"><h3>${t}</h3><span class="chip ${c}">${lab}</span></div><p>${d}</p></a>`).join('')}</div></div>`).join('')}
