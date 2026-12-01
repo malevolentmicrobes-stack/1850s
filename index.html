@@ -134,6 +134,483 @@ svg text{font-family:var(--font-body)}
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark"><span aria-hidden="true"></span><b id="themeLab">Dark</b></button>
 </div></header>
 <main id="main"></main>
+<!-- Measles teaser facts. Must stay byte-identical to measles/measles_facts.json (check_facts.py). -->
+<script type="application/json" id="measles-facts">{
+ "_rule": "SINGLE SOURCE OF TRUTH. Every number on the page comes from here. No number here = no number on page. status: ok | conflict | needs_source",
+ "_version": "2026-12-01g",
+ "facts": {
+  "attack_rate": {
+   "value": "up to 90%",
+   "text": "of exposed non-immune people get infected",
+   "src": [
+    "gregory2026"
+   ],
+   "status": "ok"
+  },
+  "air_hang_time": {
+   "value": "up to 2 h",
+   "text": "virus stays infectious in air after case leaves room",
+   "src": [
+    "gregory2026"
+   ],
+   "status": "ok"
+  },
+  "r0": {
+   "value": "12–18",
+   "low": 12,
+   "high": 18,
+   "text": "people infected by one case (fully susceptible)",
+   "src": [
+    "orenstein2014"
+   ],
+   "status": "conflict",
+   "note": "A systematic review found 9–18, most often 12–18; it varies by setting. Shown here as 12–18."
+  },
+  "hit": {
+   "value": "92–94%",
+   "formula": "1 - 1/R0",
+   "text": "immune share needed to stop sustained spread",
+   "src": [
+    "orenstein2014"
+   ],
+   "status": "conflict",
+   "note": "From the formula 1 − 1/R0: 1 − 1/12 = 91.7% and 1 − 1/18 = 94.4%. Some teaching sources say 92–95%."
+  },
+  "coverage_needed": {
+   "value": "≥95%",
+   "formula": "HIT / VE",
+   "text": "vaccine coverage needed because VE < 100%",
+   "src": [
+    "omer2020",
+    "naureckas2025"
+   ],
+   "status": "ok"
+  },
+  "ve_1dose": {
+   "value": "93%",
+   "num": 0.93,
+   "src": [
+    "stoneman2025",
+    "lo2026"
+   ],
+   "status": "ok",
+   "note": "Cochrane review, cohorts at low risk of bias: 96%."
+  },
+  "ve_2dose": {
+   "value": "97%",
+   "num": 0.97,
+   "src": [
+    "stoneman2025",
+    "lo2026"
+   ],
+   "status": "ok",
+   "note": "Cochrane review: 98%. US studies cited by ACIP: ≥99%."
+  },
+  "durability": {
+   "value": "lifelong",
+   "text": "protection essentially lifelong",
+   "src": [
+    "strebel2019"
+   ],
+   "status": "ok"
+  },
+  "child_death": {
+   "value": "1–3 per 1,000",
+   "low": 1,
+   "high": 3,
+   "text": "children with measles who die",
+   "src": [
+    "gregory2026",
+    "redbook2024"
+   ],
+   "status": "ok"
+  },
+  "adult_hosp": {
+   "value": "10–30%",
+   "text": "adults hospitalized (pneumonia, diarrhea, hepatitis, encephalitis, myocarditis)",
+   "src": [
+    "lo2026"
+   ],
+   "status": "ok"
+  },
+  "vax_fever": {
+   "value": "5–15%",
+   "text": "fever after MMR, day 5–12",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "vax_rash": {
+   "value": "~5%",
+   "text": "rash after MMR",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "autism": {
+   "value": "no link",
+   "src": [
+    "gregory2026",
+    "dipietrantonj2021"
+   ],
+   "status": "ok"
+  },
+  "schedule": {
+   "value": "12–15 mo + 4–6 y",
+   "text": "early dose 6–11 mo for travel/outbreak does NOT count toward series",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "cannot_receive": {
+   "value": "pregnancy, severe immunocompromise, infants <6 mo",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "conflict",
+   "note": "Infants under 12 months are not routinely protected; an early dose at 6–11 months is possible for travel or outbreaks. Infants under 6 months cannot receive MMR."
+  },
+  "us_k_coverage": {
+   "value": "92.7%",
+   "num": 0.927,
+   "text": "US kindergarten 2-dose MMR, 2023–24",
+   "src": [
+    "naureckas2025"
+   ],
+   "status": "ok"
+  },
+  "states_95": {
+   "value": "11 states",
+   "text": "reached 95% MMR, 2023–24",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "us_elim": {
+   "value": "2000",
+   "text": "measles declared eliminated in US (2nd dose added 1989)",
+   "src": [
+    "naureckas2025"
+   ],
+   "status": "ok"
+  },
+  "samoa": {
+   "value": "90% → 34% coverage; 5,655 cases; 83 deaths",
+   "text": "2019 outbreak, mostly <5 y",
+   "src": [
+    "perrone2020"
+   ],
+   "status": "ok"
+  },
+  "texas2025": {
+   "value": "±5% coverage",
+   "text": "kindergarten coverage change would substantially change cases/hospitalizations (model)",
+   "src": [
+    "bi2025"
+   ],
+   "status": "ok"
+  },
+  "global2023": {
+   "value": "10.3 M cases; 107,500 deaths; MCV1 83%",
+   "src": [
+    "gbd2026"
+   ],
+   "status": "ok"
+  },
+  "pep": {
+   "value": "MMR within 72 h, or immune globulin within 6 days",
+   "src": [
+    "mclean2013"
+   ],
+   "status": "ok"
+  },
+  "presentation": {
+   "value": "fever, cough, runny nose, red eyes → rash from hairline down",
+   "src": [
+    "redbook2024",
+    "strebel2019"
+   ],
+   "status": "ok",
+   "verify": "confirm wording in Red Book"
+  },
+  "complications": {
+   "value": "ear infection, pneumonia, encephalitis, death",
+   "src": [
+    "redbook2024"
+   ],
+   "status": "ok",
+   "verify": "same"
+  },
+  "check_status": {
+   "value": "check MMR status every visit",
+   "src": [
+    "attachment_part3"
+   ],
+   "status": "ok",
+   "note": "Implementation guidance from the education plan, Part 3."
+  },
+  "import_risk": {
+   "value": "one imported case can spark outbreak; 'an airplane ride away'",
+   "src": [
+    "naureckas2025"
+   ],
+   "status": "ok"
+  },
+  "outbreak_cost": {
+   "value": "costly; disrupts schools, work, health care",
+   "src": [
+    "lo2026"
+   ],
+   "status": "ok"
+  },
+  "encephalitis": {
+   "value": "~1 in 1,000",
+   "text": "acute encephalitis; often lasting neuro deficits",
+   "src": [
+    "redbook2024",
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "sspe_onset": {
+   "value": "7–11 y later",
+   "text": "SSPE: fatal brain degeneration years after infection",
+   "src": [
+    "mclean2013",
+    "lo2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "sspe_overall": {
+   "value": "4–11 per 100,000",
+   "src": [
+    "mclean2013",
+    "lo2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "sspe_u5": {
+   "value": "1 in 1,367",
+   "text": "children infected <5 y (California data)",
+   "src": [
+    "mclean2013",
+    "lo2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "sspe_infant": {
+   "value": "1 in 607",
+   "text": "infected as infants (California data)",
+   "src": [
+    "mclean2013",
+    "lo2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "sspe_untreatable": {
+   "value": "untreatable, nearly always fatal",
+   "text": "only prevention = avoid measles",
+   "src": [
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "sspe_not_vaccine": {
+   "value": "vaccine virus does not cause SSPE",
+   "text": "SSPE virtually gone in US since vaccination",
+   "src": [
+    "mclean2013"
+   ],
+   "status": "ok"
+  },
+  "mibe": {
+   "value": "<1 y after infection",
+   "text": "MIBE: encephalitis in immunocompromised",
+   "src": [
+    "redbook2024"
+   ],
+   "status": "ok"
+  },
+  "immune_amnesia": {
+   "value": "wipes memory B & T cells",
+   "text": "erases protection from past infections and vaccines",
+   "src": [
+    "oe_unseen",
+    "sundaram2019"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "amnesia_window": {
+   "value": "2–3 y",
+   "text": "higher risk of other infections and death after measles",
+   "src": [
+    "stoneman2025",
+    "sundaram2019"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "other_sequelae": {
+   "value": "pneumonia, hearing loss, blindness",
+   "text": "worse with vitamin A deficiency",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "pregnancy_harm": {
+   "value": "miscarriage, preterm birth, stillbirth",
+   "src": [
+    "stoneman2025"
+   ],
+   "status": "ok"
+  },
+  "us_2001_2022": {
+   "value": "4,056 cases · 3 deaths",
+   "text": "CDC surveillance; other analyses: 8 deaths 2001–2019",
+   "src": [
+    "leung2025",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "us_2025": {
+   "value": "2,288 cases · 3 deaths",
+   "text": "first deaths in a decade: 2 unvaccinated school-age children (Texas), 1 unvaccinated adult. 93% unvaccinated/unknown; 11% hospitalized",
+   "src": [
+    "vermund2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "us_2026": {
+   "value": ">4,500 cases",
+   "text": "US, as of Oct 2026",
+   "src": [
+    "anderer2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "pa_2026": {
+   "value": "1,338 cases · 255 hosp · 6 deaths",
+   "text": "Pennsylvania outbreak; 2 deaths in children; <1% fully vaccinated. Deaths high for case count → cases likely underreported",
+   "src": [
+    "anderer2026",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "adult_cfr": {
+   "value": "1 in 714 (0.14%)",
+   "text": "US adults, 2001–2022",
+   "src": [
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "verify"
+  },
+  "hosp_by_dose": {
+   "value": "25% vs 12%",
+   "text": "hospitalized: unvaccinated vs ≥2 doses",
+   "src": [
+    "leung2025"
+   ],
+   "status": "ok"
+  },
+  "immunocomp_cfr": {
+   "value": "1 in 5 to 1 in 2",
+   "text": "reported deaths in high-risk immunocompromised (cancer, transplant, advanced HIV). Small, older case series; varies with type of immunosuppression",
+   "src": [
+    "lo2026",
+    "pouch2025",
+    "paules2019"
+   ],
+   "status": "ok",
+   "verify": "Shanghai 21% attributed to paules2019+hidden ref — confirm",
+   "note": "Lo 2026 reports up to 50% but says this may be out of date. Red Book and ACIP say only 'increased', with no number."
+  },
+  "sot_cfr": {
+   "value": "33%",
+   "text": "fatality in pediatric solid-organ transplant recipients; ~90% of deaths respiratory",
+   "src": [
+    "pouch2025"
+   ],
+   "status": "ok"
+  },
+  "hiv_cfr": {
+   "value": "up to 40%",
+   "text": "mortality in advanced HIV",
+   "src": [
+    "hivoi2026"
+   ],
+   "status": "ok"
+  },
+  "onc_outbreak_cfr": {
+   "value": "21%",
+   "text": "case fatality, nosocomial outbreak, pediatric oncology (Shanghai 2015, 23 children)",
+   "src": [
+    "paules2019",
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "confirm primary study"
+  },
+  "mibe_cfr": {
+   "value": "94%",
+   "text": "mortality of MIBE (this complication only, not measles overall)",
+   "src": [
+    "oe_unseen"
+   ],
+   "status": "ok",
+   "verify": "hidden ref"
+  }
+ },
+ "sources": {
+  "gregory2026": "Gregory et al., Am Fam Physician, 2026",
+  "orenstein2014": "Orenstein & Seib, N Engl J Med, 2014",
+  "naureckas2025": "Naureckas Li et al., Pediatrics, 2025",
+  "lo2026": "Lo, Ann Intern Med, 2026",
+  "stoneman2025": "Stoneman, JAMA, 2025",
+  "dipietrantonj2021": "Di Pietrantonj et al., Cochrane Database Syst Rev, 2021",
+  "strebel2019": "Strebel & Orenstein, N Engl J Med, 2019",
+  "mclean2013": "McLean et al., MMWR Recomm Rep, 2013 (ACIP)",
+  "perrone2020": "Perrone & Meissner, Pediatrics, 2020",
+  "bi2025": "Bi et al., JAMA Health Forum, 2025",
+  "gbd2026": "GBD 2023 Measles Collaborators, Nat Med, 2026",
+  "omer2020": "Omer et al., JAMA, 2020",
+  "attachment_level2": "Education plan, Level 2",
+  "attachment_part3": "Education plan, Part 3",
+  "redbook2024": "AAP Red Book 2024–2027, Measles chapter",
+  "leung2025": "Leung et al., Clin Infect Dis, 2025 (vaccination status & severity, postelimination US)",
+  "vermund2026": "Vermund et al., Public Health, 2026 (North America's measles reversal)",
+  "anderer2026": "Anderer, JAMA, 2026 (Pennsylvania outbreak)",
+  "sundaram2019": "Sundaram et al., JAMA, 2019",
+  "oe_unseen": "Additional reference (full citation pending)",
+  "pouch2025": "Pouch et al., Transpl Infect Dis, 2025 (measles & SOT)",
+  "hivoi2026": "Adult/Adolescent HIV OI Guidelines (OARAC), 2026",
+  "paules2019": "Paules, Marston & Fauci, N Engl J Med, 2019 ('Measles in 2019 — Going Backward')"
+ },
+ "_verify_rule": "verify field = cited OE ref not fully visible or post-cutoff 2026 data. Codex must confirm before public launch."
+}</script>
 
 <script>
 /* ---------- data ---------- */
@@ -629,20 +1106,84 @@ function gResult(g,r){const el=document.getElementById('gres');const c=r.out==='
 function gWire(){if(!GST.deck.length)gNew();gRender()}
 
 /* Home */
-const TABS=[['home','Home'],null,['orbit','Orbit'],['ppe','PPE'],['agents','Agents'],['views','Three views'],null,['game','Precaution game'],['sim','Barrier sim'],['shield','Shield'],['human','Human factor'],null,['rings','Precaution rings'],['route','Route × time'],['lasting','Lasting vs tough'],['failure','Failure map'],['rose','Rose']];
+const TABS=[['home','Home'],null,['orbit','Orbit'],['ppe','PPE'],['agents','Agents'],['views','Three views'],['measles','Measles Exploration','measles/index.html'],null,['game','Precaution game'],['sim','Barrier sim'],['shield','Shield'],['human','Human factor'],null,['rings','Precaution rings'],['route','Route × time'],['lasting','Lasting vs tough'],['failure','Failure map'],['rose','Rose']];
 const CARDS={final:[['orbit','Where routine practice misses','Tools as hubs, pathogens in resistance orbits. The original sketch, finished.'],['ppe','What your PPE protects you from','Gloves, masks, N95: which pathogens each one covers.'],['agents','What each agent kills','Alcohol, quats, bleach, peroxide against the resistance ladder.'],['views','Space, time, disinfectant, fear','Three orthographic views of one object, colored by what routine practice misses.']],
 inter:[['game','Precaution game','Ten patients, one kit each. Choose the precaution, keep your lives, track your score.'],['sim','Barrier simulator','Swiss-cheese lane with kit and skipped-step toggles.'],['shield','Barrier shield','The slices wrapped into rings; sectors sized by persistence.'],['human','Human multiplier','Slide compliance and watch the red blocks grow.']],
 old:[['rings','Precaution rings','Rings by precaution level, tails by persistence, numbered concerns.'],['route','Survival time by route','The first axis sketch: time against route.'],['lasting','Lasting vs tough','Persistence ranges grouped by resistance tier.'],['failure','Barrier failure map','Every barrier against every organism.'],['rose','Persistence rose','Nightingale-style rose. Superseded.']]};
 V.home=()=>`<section class="hero"><div><div class="eyebrow">Malevolent Microbes · Isolation precautions, Part 3</div><h1>Back to the <em>1850s</em>?</h1><p>What we cannot see on surfaces, in water and on hands can harm us or the next patient in the bed. These models show how long each pathogen lasts, how hard it is to kill, how far it travels, and where our routine tools miss.</p></div>
 <div class="ledger"><span>Organisms</span><b>16</b><span>Barriers</span><b>hand rub · wipe · mask · N95 · water</b><span>Pooled prior-occupant OR</span><b>2.14 (95% CI 1.65–2.77)</b><span>Reported compliance</span><b>~50%</b><span>From</span><b><a href="https://malevolentmicrobes-stack.github.io/cozy-arcade-app/" target="_blank" rel="noopener" style="color:var(--accent)">Malevolent Microbes ↗</a></b></div></section>
 <div class="wash" style="margin-top:0;margin-bottom:6px"><div><h2>Wash your hands.</h2><p>Every reservoir reaches the next patient through someone’s hands. For most organisms on these maps, the failure is the step that was skipped.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="pill" href="https://drive.google.com/drive/folders/1tIHsj1wlFJybXVV-rlcoX8nUilOycX1b?usp=sharing" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border-color:var(--bg);text-decoration:none">Malevolent Resources and Musings ↗</a><a class="pill" href="#orbit" style="background:var(--bg);color:var(--fg);text-decoration:none">Open the orbit</a></div></div>
+${(()=>{/* Measles Exploration teaser (ported from home_teaser_preview.html). Values come ONLY from the embedded #measles-facts copy (byte-identical to measles/measles_facts.json), so it works online, offline and from a file. */
+setTimeout(()=>{try{const F=JSON.parse(document.getElementById('measles-facts').textContent).facts;
+  document.querySelectorAll('.mr-teaser [data-f]').forEach(e=>{const f=F[e.dataset.f];e.textContent=f&&f.status!=='needs_source'?f.value:'[source needed]'});
+  const V=Object.values(F),n={ok:V.filter(f=>(f.status==='ok'||f.status==='conflict')&&!f.verify).length,rev:V.filter(f=>f.verify).length};
+  document.querySelectorAll('.mr-teaser [data-count]').forEach(e=>e.textContent=n[e.dataset.count])}catch(e){}});
+return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@800&family=DM+Sans:wght@400;500;700&display=swap");
+.mr-teaser{margin:26px 0}
+.mr-teaser .mr-k0{font:700 12px "Archivo Narrow",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.mr-teaser h2{font:700 clamp(38px,8vw,60px)/.95 "Archivo Narrow",var(--font-display);margin:.15em 0 .2em}
+.mr-teaser h2 em{font-style:normal;color:var(--bad)}
+.mr-teaser .mr-lede{color:var(--muted);margin:0 0 16px}
+.mr-teaser .mr-panes{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+@media(min-width:860px){.mr-teaser .mr-panes{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
+.mr-teaser .mr-pane{scroll-snap-align:start;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s;font-family:"DM Sans",var(--font-body)}
+.mr-teaser .mr-pane:hover,.mr-teaser .mr-pane:focus-visible{transform:translateY(-3px)}
+.mr-teaser .mr-pane:focus-visible{outline:3px solid #19b5d6;outline-offset:3px}
+.mr-teaser .mr-pane img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mr-teaser .mr-txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mr-teaser .mr-k{font:700 11px "Archivo Narrow",sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.mr-teaser h3{margin:0;font-size:26px;line-height:1.05;font-family:"DM Sans",var(--font-body)}
+.mr-teaser ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:5px}
+.mr-teaser li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;font-size:15px}
+.mr-teaser li b{font-size:15px;white-space:nowrap}
+.mr-teaser .mr-go{margin-top:auto;padding-top:12px;font:700 14px "DM Sans",sans-serif}
+.mr-teaser .mr-path{background:#0a0809;border:1px solid #4a3a3a;color:#ece6e1}
+.mr-teaser .mr-path .mr-k{color:#bfb3ab}.mr-teaser .mr-path h3{font:700 30px/1 "Archivo Narrow",sans-serif}
+.mr-teaser .mr-path li b{color:#e8c49c;font-family:"Archivo Narrow",sans-serif;font-size:17px}.mr-teaser .mr-path li span{color:#a99d96}
+.mr-teaser .mr-path .mr-go{color:#e8c49c;letter-spacing:.16em;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
+.mr-teaser .mr-per{background:linear-gradient(180deg,#eef3ff,#f3eefe 60%,#fdf6ea);border:1px solid #dcd5f3;color:#1b1840}
+.mr-teaser .mr-per .mr-k{color:#0a6f87;font-family:Orbitron,sans-serif;letter-spacing:.16em;font-size:10px}
+.mr-teaser .mr-per li b{color:#6d3fd1}.mr-teaser .mr-per li span{color:#4a466a}
+.mr-teaser .mr-per .mr-go{align-self:flex-start;background:linear-gradient(180deg,#5fe0f7,#1ab3dd);color:#06233a;border-radius:999px;padding:10px 18px;margin-top:12px}
+.mr-teaser .mr-db{background:#f5f2ec;border:1px solid #e4ded3;color:#1f1d1a}
+.mr-teaser .mr-db img{object-position:top}
+.mr-teaser .mr-db .mr-k{color:#6b655b}.mr-teaser .mr-db h3 span{color:#2368b8}
+.mr-teaser .mr-db li b{color:#c0392b}.mr-teaser .mr-db li span{color:#555048}
+.mr-teaser .mr-db .mr-go{align-self:flex-start;background:#111;color:#fff;border-radius:999px;padding:10px 18px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.mr-teaser .mr-pane{transition:none}}
+</style>
+<section class="mr-teaser" aria-labelledby="mr-h">
+  <div class="mr-k0">Sub-hub · Measles exploration</div>
+  <h2 id="mr-h">Measles <em>returns.</em></h2>
+  <p class="mr-lede">Three ways in. Pick one.</p>
+  <div class="mr-panes">
+    <a class="mr-pane mr-path" href="measles/index.html#pathogen">
+      <img src="measles/img/thumb_pathogen.png" loading="lazy" alt="Contagion bloom at 34% coverage: one case branching into hundreds">
+      <div class="mr-txt"><div class="mr-k">Pathogen perspective</div><h3>When handwashing is a joke.</h3>
+        <ul><li><b data-f="air_hang_time">…</b><span>Lingers in the air</span></li><li><b data-f="encephalitis">…</b><span>Destroys neurons</span></li><li><b data-f="amnesia_window">…</b><span>Erases immune memory · risk lasts</span></li></ul>
+        <span class="mr-go">Access the host →</span></div>
+    </a>
+    <a class="mr-pane mr-per" href="measles/index.html#protect">
+      <img src="measles/img/thumb_person.png" loading="lazy" alt="Village grid at 34% coverage: infection reached all three vulnerable people">
+      <div class="mr-txt"><div class="mr-k">Person perspective</div><h3>Protect the herd.</h3>
+        <ul><li><b>Avoid</b><span>the terror</span></li><li><b data-f="ve_2dose">…</b><span>protected by 2 doses</span></li><li><b>3 lives</b><span>in the middle depend on you</span></li></ul>
+        <span class="mr-go">▶ Play Guard Your Village</span></div>
+    </a>
+    <a class="mr-pane mr-db" href="measles/index.html#explore">
+      <img src="measles/img/thumb_explore.png" loading="lazy" alt="Simple fact card: what can measles do to a child">
+      <div class="mr-txt"><div class="mr-k">Explore</div><h3>The facts, <span>simply.</span></h3>
+        <ul><li><b>4</b><span>plain questions</span></li><li><b data-count="ok">…</b><span>sourced facts · <span data-count="rev">…</span> under review</span></li></ul>
+        <span class="mr-go">Open fact base</span></div>
+    </a>
+  </div>
+</section>`})()}
 ${QUANTUM()}
 ${[['final','Final models','final','Final'],['inter','Interactive','inter','Interactive'],['old','Explored along the way','old','Explored']].map(([k,h,c,lab])=>`<div class="group"><h2>${h}</h2><div class="grid">${CARDS[k].map(([id,t,d])=>`<a class="card" href="#${id}"><div class="row"><h3>${t}</h3><span class="chip ${c}">${lab}</span></div><p>${d}</p></a>`).join('')}</div></div>`).join('')}
 `;
 
 /* ---------- router & theme ---------- */
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=TABS.map(t=>t?`<a href="#${t[0]}" data-id="${t[0]}">${t[1]}</a>`:'<span class="sep" aria-hidden="true"></span>').join('');
+tabs.innerHTML=TABS.map(t=>t?`<a href="${t[2]||'#'+t[0]}" data-id="${t[0]}">${t[1]}</a>`:'<span class="sep" aria-hidden="true"></span>').join('');
 function route(){let id=(location.hash||'#home').slice(1);if(!V[id])id='home';
   const m=document.getElementById('main');m.innerHTML=V[id]();window.scrollTo(0,0);
   tabs.querySelectorAll('a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
