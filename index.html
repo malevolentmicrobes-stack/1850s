@@ -50,6 +50,16 @@ button{font:inherit;color:inherit}
 .tabs a:hover{background:var(--surface2);color:var(--fg)}
 .tabs a[aria-current="page"]{background:var(--fg);color:var(--bg)}
 .tabs .sep{width:1px;background:var(--line);margin:6px 4px;flex:none}
+/* Measles nav group: same tabs + a 2px underline in measles red */
+.tabs .mz-group{display:flex;gap:2px;flex:none;--mz:#d62828}
+:root[data-theme="dark"] .tabs .mz-group{--mz:#e06666}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs .mz-group{--mz:#e06666}}
+.tabs .mz-group a{box-shadow:inset 0 -2px 0 var(--mz)}
+.tabs .mz-group a:focus-visible{outline-offset:-2px}
+@media (max-width:700px){.tabs .mz-group a:not([data-id="m-pathogen"]){display:none}}
+.tabs .mz-short{display:none}
+@media (max-width:480px){.tabs .mz-long{display:none}.tabs .mz-short{display:inline}}
+@media (max-width:400px){.brand .brand-t{display:none}}
 .theme{flex:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .theme span{display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--fg) 50%,var(--bg) 50%);border:1px solid var(--fg)}
 main{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
@@ -129,7 +139,7 @@ svg text{font-family:var(--font-body)}
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("atlas-theme2")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="#home"><i aria-hidden="true"></i>1850s</a>
+  <a class="brand" href="#home" aria-label="1850s"><i aria-hidden="true"></i><span class="brand-t">1850s</span></a>
   <nav class="tabs" id="tabs" aria-label="Models"></nav>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark"><span aria-hidden="true"></span><b id="themeLab">Dark</b></button>
 </div></header>
@@ -1106,7 +1116,7 @@ function gResult(g,r){const el=document.getElementById('gres');const c=r.out==='
 function gWire(){if(!GST.deck.length)gNew();gRender()}
 
 /* Home */
-const TABS=[['home','Home'],null,['orbit','Orbit'],['ppe','PPE'],['agents','Agents'],['views','Three views'],['measles','Measles Exploration','measles/index.html'],null,['game','Precaution game'],['sim','Barrier sim'],['shield','Shield'],['human','Human factor'],null,['rings','Precaution rings'],['route','Route × time'],['lasting','Lasting vs tough'],['failure','Failure map'],['rose','Rose']];
+const TABS=[['home','Home'],null,{group:'Measles',items:[['m-pathogen','Measles Returns','measles/index.html#pathogen','Measles'],['m-protect','Protect the herd','measles/index.html#protect'],['m-explore','Facts, simply','measles/index.html#explore']]},null,['orbit','Orbit'],['ppe','PPE'],['agents','Agents'],['views','Three views'],null,['game','Precaution game'],['sim','Barrier sim'],['shield','Shield'],['human','Human factor'],null,['rings','Precaution rings'],['route','Route × time'],['lasting','Lasting vs tough'],['failure','Failure map'],['rose','Rose']];
 const CARDS={final:[['orbit','Where routine practice misses','Tools as hubs, pathogens in resistance orbits. The original sketch, finished.'],['ppe','What your PPE protects you from','Gloves, masks, N95: which pathogens each one covers.'],['agents','What each agent kills','Alcohol, quats, bleach, peroxide against the resistance ladder.'],['views','Space, time, disinfectant, fear','Three orthographic views of one object, colored by what routine practice misses.']],
 inter:[['game','Precaution game','Ten patients, one kit each. Choose the precaution, keep your lives, track your score.'],['sim','Barrier simulator','Swiss-cheese lane with kit and skipped-step toggles.'],['shield','Barrier shield','The slices wrapped into rings; sectors sized by persistence.'],['human','Human multiplier','Slide compliance and watch the red blocks grow.']],
 old:[['rings','Precaution rings','Rings by precaution level, tails by persistence, numbered concerns.'],['route','Survival time by route','The first axis sketch: time against route.'],['lasting','Lasting vs tough','Persistence ranges grouped by resistance tier.'],['failure','Barrier failure map','Every barrier against every organism.'],['rose','Persistence rose','Nightingale-style rose. Superseded.']]};
@@ -1183,7 +1193,8 @@ ${[['final','Final models','final','Final'],['inter','Interactive','inter','Inte
 
 /* ---------- router & theme ---------- */
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=TABS.map(t=>t?`<a href="${t[2]||'#'+t[0]}" data-id="${t[0]}">${t[1]}</a>`:'<span class="sep" aria-hidden="true"></span>').join('');
+const tabA=t=>`<a href="${t[2]||'#'+t[0]}" data-id="${t[0]}"${t[3]?` aria-label="${t[1]}"`:''}>${t[3]?`<span class="mz-long">${t[1]}</span><span class="mz-short" aria-hidden="true">${t[3]}</span>`:t[1]}</a>`;
+tabs.innerHTML=TABS.map(t=>!t?'<span class="sep" aria-hidden="true"></span>':t.group?`<div class="mz-group" role="group" aria-label="${t.group}">${t.items.map(tabA).join('')}</div>`:tabA(t)).join('');
 function route(){let id=(location.hash||'#home').slice(1);if(!V[id])id='home';
   const m=document.getElementById('main');m.innerHTML=V[id]();window.scrollTo(0,0);
   tabs.querySelectorAll('a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
