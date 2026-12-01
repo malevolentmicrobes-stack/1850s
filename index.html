@@ -1160,7 +1160,13 @@ return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Nar
 .mr-teaser .mr-db .mr-k{color:#6b655b}.mr-teaser .mr-db h3 span{color:#2368b8}
 .mr-teaser .mr-db li b{color:#c0392b}.mr-teaser .mr-db li span{color:#555048}
 .mr-teaser .mr-db .mr-go{align-self:flex-start;background:#111;color:#fff;border-radius:999px;padding:10px 18px;margin-top:12px}
-.mr-teaser .mr-play{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.mr-teaser .mr-play a{font:700 14px "DM Sans",sans-serif;padding:12px 18px;min-height:44px;box-sizing:border-box;border-radius:999px;text-decoration:none;background:#0a0809;color:#e8c49c;border:1px solid #4a3a3a}.mr-teaser .mr-play a+a{background:linear-gradient(180deg,#5fe0f7,#1ab3dd);color:#06233a;border:0}
+.mr-teaser .mr-pane{position:relative}.mr-teaser .mr-pane:focus-within{transform:translateY(-3px)}
+.mr-teaser .mr-btns{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mr-teaser .mr-go{text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.mr-teaser .mr-main::after{content:"";position:absolute;inset:0;border-radius:24px}
+.mr-teaser .mr-alt{position:relative;z-index:1}
+.mr-teaser .mr-go:focus-visible{outline:3px solid #19b5d6;outline-offset:3px}
+.mr-teaser .mr-path .mr-alt{border:1px solid #e8c49c;border-radius:999px;padding:8px 14px;margin-top:12px;letter-spacing:.08em}
 @media(prefers-reduced-motion:reduce){.mr-teaser .mr-pane{transition:none}}
 </style>
 <section class="mr-teaser" aria-labelledby="mr-h">
@@ -1168,18 +1174,18 @@ return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Nar
   <h2 id="mr-h">Measles <em>returns.</em></h2>
   <p class="mr-lede">Three ways in. Pick one.</p>
   <div class="mr-panes">
-    <a class="mr-pane mr-path" href="measles/index.html#pathogen">
+    <div class="mr-pane mr-path">
       <img src="measles/img/thumb_pathogen.png" loading="lazy" alt="Contagion bloom at 34% coverage: one case branching into hundreds">
       <div class="mr-txt"><div class="mr-k">Pathogen perspective</div><h3>When handwashing is a joke.</h3>
         <ul><li><b data-f="air_hang_time">…</b><span>Lingers in the air</span></li><li><b data-f="encephalitis">…</b><span>Destroys neurons</span></li><li><b data-f="amnesia_window">…</b><span>Erases immune memory · risk lasts</span></li></ul>
-        <span class="mr-go">Access the host →</span></div>
-    </a>
-    <a class="mr-pane mr-per" href="measles/index.html#protect">
+        <div class="mr-btns"><a class="mr-go mr-main" href="measles/index.html#pathogen">Access the host →</a><a class="mr-go mr-alt" href="measles/index.html?game=bounce#pathogen">▶ Bounce Back</a></div></div>
+    </div>
+    <div class="mr-pane mr-per">
       <img src="measles/img/thumb_person.png" loading="lazy" alt="Village grid at 34% coverage: infection reached all three vulnerable people">
       <div class="mr-txt"><div class="mr-k">Person perspective</div><h3>Protect the herd.</h3>
         <ul><li><b>Avoid</b><span>the terror</span></li><li><b data-f="ve_2dose">…</b><span>protected by 2 doses</span></li><li><b>3 lives</b><span>in the middle depend on you</span></li></ul>
-        <span class="mr-go">▶ Play Guard Your Village</span></div>
-    </a>
+        <div class="mr-btns"><a class="mr-go mr-main" href="measles/index.html#protect">▶ Play Guard Your Village</a><a class="mr-go mr-alt" href="measles/index.html?game=trace#protect">▶ Trace</a></div></div>
+    </div>
     <a class="mr-pane mr-db" href="measles/index.html#explore">
       <img src="measles/img/thumb_explore.png" loading="lazy" alt="Simple fact card: what can measles do to a child">
       <div class="mr-txt"><div class="mr-k">Explore</div><h3>The facts, <span>simply.</span></h3>
@@ -1187,7 +1193,6 @@ return `<style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Nar
         <span class="mr-go">Open fact base</span></div>
     </a>
   </div>
-  <div class="mr-play"><a href="measles/index.html?game=bounce#pathogen">▶ Play Bounce Back</a><a href="measles/index.html?game=trace#protect">▶ Play Trace</a></div>
 </section>`})()}
 ${QUANTUM()}
 ${[['final','Final models','final','Final'],['inter','Interactive','inter','Interactive'],['old','Explored along the way','old','Explored']].map(([k,h,c,lab])=>`<div class="group"><h2>${h}</h2><div class="grid">${CARDS[k].map(([id,t,d])=>`<a class="card" href="#${id}"><div class="row"><h3>${t}</h3><span class="chip ${c}">${lab}</span></div><p>${d}</p></a>`).join('')}</div></div>`).join('')}
