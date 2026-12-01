@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Orbitron:wght@600;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="measles.css">
+<link rel="stylesheet" href="arcade.css">
+<link rel="icon" href="data:,">
 </head>
 <body class="mr">
 <a class="back" href="../">← 1850s home</a>
@@ -43,7 +45,7 @@
     <div class="stat"><b data-f="air_hang_time"></b><span>in the air after they leave</span></div>
     <div class="stat"><b data-f="r0"></b><span>people per case</span></div>
   </div>
-  <div class="sub" role="tablist" aria-label="Pathogen panes"><button type="button" role="tab" id="t-spread" aria-controls="p-spread" data-p="spread" aria-selected="true">Spread</button><button type="button" role="tab" id="t-threat" aria-controls="p-threat" data-p="threat" aria-selected="false">Real threat data</button></div>
+  <div class="sub" role="tablist" aria-label="Pathogen panes"><button type="button" role="tab" id="t-spread" aria-controls="p-spread" data-p="spread" aria-selected="true">Spread</button><button type="button" role="tab" id="t-threat" aria-controls="p-threat" data-p="threat" aria-selected="false">Real threat data</button><button type="button" role="tab" id="t-bounce" aria-controls="p-bounce" data-p="bounce" aria-selected="false">Bounce Back</button></div>
   <div class="pane" id="p-threat" role="tabpanel" aria-labelledby="t-threat">
     <h4>US deaths are back</h4>
     <div class="rows">
@@ -73,6 +75,7 @@
     </div>
     <p class="foot" style="padding-top:0"><span data-f="sspe_not_vaccine" class="cap"></span>. <span data-t="sspe_not_vaccine" class="cap"></span>. <span class="chk">2026 figures are provisional and may change.</span></p>
   </div>
+  <div class="pane" id="p-bounce" role="tabpanel" aria-labelledby="t-bounce"><div class="arcade" id="bounce"></div></div>
   <div class="pane on" id="p-spread" role="tabpanel" aria-labelledby="t-spread">
   <div class="bloom"><canvas id="bloom" width="900" height="620" role="img" aria-label="Contagion bloom: one case branching outward by generation"></canvas></div>
   <div class="gens" id="gens" aria-live="polite">GEN 0 · 1 CASE</div>
@@ -115,7 +118,8 @@
 
 <!-- ================= PROTECTION: Guard Your Village ================= -->
 <section class="view" id="v-protect" role="tabpanel" aria-labelledby="t-protect">
- <div class="cozy">
+ <div class="ar-mode" role="group" aria-label="Game"><button type="button" class="ar-b" data-game="village" aria-pressed="true">Guard Your Village</button><button type="button" class="ar-b" data-game="trace" aria-pressed="false">Trace</button></div>
+ <div class="cozy" id="village-game">
   <div class="ticker">✳ GUARD YOUR VILLAGE · Measles is one airplane ride away</div>
   <div class="hud"><span class="pill" aria-label="Vulnerable houses safe">❤️ <span id="hearts">3</span>/3</span><span class="pill" aria-label="Shielded houses">🛡 <span id="shields">0</span></span><span class="pill" aria-label="Infected houses">🔥 <span id="fires">0</span></span><span class="pill" aria-label="Round">🏁 <span id="round">1</span></span></div>
   <div class="in">
@@ -131,6 +135,7 @@
     <p class="legend" style="margin-top:12px;text-align:center">Gaps and clusters break the shield, not just the average. Tap houses to add shields. Case enters at the edge. Toy grid: shows gaps &amp; clusters, not real R0.</p>
   </div>
  </div>
+ <div class="arcade" id="trace" hidden></div>
 </section>
 
 <!-- ================= EXPLORE ================= -->
@@ -628,5 +633,8 @@
  "_verify_rule": "verify field = cited OE ref not fully visible or post-cutoff 2026 data. Codex must confirm before public launch."
 }</script>
 <script src="measles.js"></script>
+<script src="arcade-core.js"></script>
+<script src="trace.js"></script>
+<script src="bounce.js"></script>
 </body>
 </html>
